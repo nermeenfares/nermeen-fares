@@ -11,8 +11,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: "Kalamna",
-  description: "Kalamna social media app",
+  title: "Nermeen Fares",
+  description: "Nermeen Fares Portfolio",
 };
 
 export default function RootLayout({ children }) {

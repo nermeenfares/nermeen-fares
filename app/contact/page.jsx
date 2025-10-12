@@ -135,7 +135,7 @@ const Contact = () => {
                 <p className="text-white/60">
                   Get in touch with me for any project or idea you have in mind.
                 </p>
-                {/* input comes here */}
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <Input
                     name="fname"

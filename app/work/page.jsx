@@ -49,7 +49,7 @@ const projects = [
   // },
   {
     num: "03",
-    title: "Kalamna",
+    title: "Nermeen Fares",
     des: "Developed social media platform with threaded post interactions and engagement features, increasing user participation by 50% through intuitive discussion flows. Implemented real-time like/comment system with optimized feed algorithms, achieving 40% improvement in content discovery and user retention.",
     stack: [
       { name: "React" },
