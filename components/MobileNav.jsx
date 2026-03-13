@@ -1,38 +1,52 @@
 "use client";
 import { Sheet, SheetTrigger, SheetContent } from "@/components/ui/sheet";
-import { usePathname } from "next/navigation";
-import Link from "next/link";
 import { CiMenuFries } from "react-icons/ci";
+
 const links = [
-  { name: "Home", path: "/" },
-  { name: "Services", path: "/services" },
-  { name: "Resume", path: "/resume" },
-  { name: "Work", path: "/work" },
-  { name: "Contact", path: "/contact" },
+  { name: "About", path: "#about" },
+  { name: "Experience", path: "#experience" },
+  { name: "Skills", path: "#skills" },
+  { name: "Services", path: "#services" },
+  { name: "Projects", path: "#projects" },
+  { name: "Contact", path: "#contact" },
 ];
+
 const MobileNav = () => {
-  const pathname = usePathname();
+  const handleClick = (e, path) => {
+    e.preventDefault();
+    const element = document.getElementById(path.substring(1));
+    if (element) element.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const handleLogoClick = (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <Sheet>
       <SheetTrigger className="flex justify-center items-center">
-        <CiMenuFries className="text-[32px] text-accent" />
+        <CiMenuFries className="text-[28px] text-white/70" />
       </SheetTrigger>
-      <SheetContent className="flex flex-col">
-      {/* logo */}
-      <div className="mt-32 mb-40 text-center text-2xl ">
-      <Link href="/">
-        <h1 className="text-4xl font-semibold">
-          Nermeen <span className="text-accent-hover">.</span>
-        </h1>
-      </Link>
-      </div>
-      {/* nav */}
-        <nav className="flex flex-col  justify-center items-center gap-8">
-          {links.map((link,index)=>{
-            return <Link key={index} href={link.path} className={`${link.path===pathname && "text-accent-hover border-accent-hover border-b-2 border-accent"} capitalize text-xl  hover:text-accent-hover transition-all`} >
-            {link.name}
-            </Link>
-          })}
+      <SheetContent className="flex flex-col bg-[#0b0d10] border-l border-white/[0.06]">
+        <div className="mt-24 mb-10 text-center">
+          <a href="/" onClick={handleLogoClick} className="cursor-pointer">
+            <h1 className="text-3xl font-bold text-white">
+              Nermeen <span className="text-[#22d3ee]">.</span>
+            </h1>
+          </a>
+        </div>
+        <nav className="flex flex-col justify-center items-center gap-6">
+          {links.map((link, index) => (
+            <a
+              key={index}
+              href={link.path}
+              onClick={(e) => handleClick(e, link.path)}
+              className="text-lg text-white/60 hover:text-[#22d3ee] transition-all duration-200"
+            >
+              {link.name}
+            </a>
+          ))}
         </nav>
       </SheetContent>
     </Sheet>

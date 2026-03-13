@@ -21,7 +21,7 @@ export default function CustomModal({ title, body, open, handleClose }) {
           <button onClick={handleClose} className="text-gray-600 hover:text-gray-900">&times;</button>
         </div>
         <div>
-          <p>{body}</p>
+          {body}
         </div>
         <div  className="mt-4 text-right bg-primary">
 

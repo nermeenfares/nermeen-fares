@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0b0e"/><stop offset="100%" style="stop-color:#111318"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#d4af6a"/><stop offset="100%" style="stop-color:#f0c97a"/>
+    </linearGradient>
+    <linearGradient id="goldV" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f0c97a"/><stop offset="100%" style="stop-color:#9a7a3a"/>
+    </linearGradient>
+    <radialGradient id="heroGlow" cx="60%" cy="40%" r="55%">
+      <stop offset="0%" style="stop-color:#d4af6a;stop-opacity:0.12"/>
+      <stop offset="100%" style="stop-color:#0a0b0e;stop-opacity:0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg)"/>
+  <rect width="1200" height="700" fill="url(#heroGlow)"/>
+  <!-- Nav -->
+  <rect width="1200" height="64" fill="rgba(8,9,12,0.98)"/>
+  <rect width="1200" height="1" y="64" fill="rgba(212,175,106,0.2)"/>
+  <text x="40" y="40" font-family="Georgia, serif" font-size="18" font-weight="700" fill="url(#gold)" letter-spacing="3">ROYAL NANO</text>
+  <text x="40" y="56" font-family="Arial" font-size="9" fill="rgba(212,175,106,0.5)" letter-spacing="4">CERAMIC</text>
+  <text x="380" y="40" font-family="Arial" font-size="13" fill="rgba(255,255,255,0.5)">Services</text>
+  <text x="454" y="40" font-family="Arial" font-size="13" fill="rgba(255,255,255,0.5)">Gallery</text>
+  <text x="522" y="40" font-family="Arial" font-size="13" fill="rgba(255,255,255,0.5)">Packages</text>
+  <text x="598" y="40" font-family="Arial" font-size="13" fill="rgba(255,255,255,0.5)">About Us</text>
+  <text x="672" y="40" font-family="Arial" font-size="13" fill="rgba(255,255,255,0.5)">Contact</text>
+  <rect x="1040" y="18" width="130" height="32" rx="4" fill="url(#gold)"/>
+  <text x="1105" y="39" font-family="Arial" font-size="12" font-weight="700" fill="#0a0b0e" text-anchor="middle" letter-spacing="1">BOOK NOW</text>
+  <!-- Hero area -->
+  <rect x="0" y="64" width="620" height="636" fill="rgba(0,0,0,0.3)"/>
+  <!-- Car visual placeholder — sleek dark car silhouette feel -->
+  <ellipse cx="310" cy="480" rx="260" ry="18" fill="rgba(212,175,106,0.06)"/>
+  <rect x="80" y="320" width="460" height="170" rx="12" fill="#18191e" stroke="rgba(212,175,106,0.1)" stroke-width="1"/>
+  <rect x="80" y="320" width="460" height="80" rx="12" fill="#222328"/>
+  <text x="310" y="390" font-family="Arial" font-size="11" fill="rgba(255,255,255,0.15)" text-anchor="middle">— premium vehicle —</text>
+  <ellipse cx="150" cy="492" rx="45" ry="18" fill="#111" stroke="rgba(212,175,106,0.2)" stroke-width="1"/>
+  <ellipse cx="150" cy="492" rx="25" ry="10" fill="#0a0b0e"/>
+  <ellipse cx="470" cy="492" rx="45" ry="18" fill="#111" stroke="rgba(212,175,106,0.2)" stroke-width="1"/>
+  <ellipse cx="470" cy="492" rx="25" ry="10" fill="#0a0b0e"/>
+  <!-- Gold shimmer line over car -->
+  <rect x="80" y="318" width="460" height="2" rx="1" fill="url(#gold)" opacity="0.6"/>
+  <!-- Hero text -->
+  <text x="310" y="160" font-family="Georgia, serif" font-size="13" fill="rgba(212,175,106,0.7)" text-anchor="middle" letter-spacing="5">PREMIUM CAR PROTECTION</text>
+  <text x="310" y="210" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#ffffff" text-anchor="middle">Nano Ceramic</text>
+  <text x="310" y="248" font-family="Georgia, serif" font-size="34" font-weight="700" fill="url(#gold)" text-anchor="middle">Coating Excellence</text>
+  <text x="310" y="285" font-family="Arial" font-size="13" fill="rgba(255,255,255,0.45)" text-anchor="middle">Protect your investment with the world's finest</text>
+  <text x="310" y="302" font-family="Arial" font-size="13" fill="rgba(255,255,255,0.45)" text-anchor="middle">ceramic coating technology</text>
+  <rect x="200" y="550" width="140" height="38" rx="4" fill="url(#gold)"/>
+  <text x="270" y="574" font-family="Arial" font-size="12" font-weight="700" fill="#0a0b0e" text-anchor="middle" letter-spacing="1">GET A QUOTE</text>
+  <rect x="354" y="550" width="140" height="38" rx="4" fill="transparent" stroke="rgba(212,175,106,0.5)" stroke-width="1"/>
+  <text x="424" y="574" font-family="Arial" font-size="12" fill="rgba(212,175,106,0.8)" text-anchor="middle" letter-spacing="1">VIEW GALLERY</text>
+  <!-- Right content panel - services -->
+  <rect x="620" y="64" width="580" height="636" fill="rgba(255,255,255,0.01)"/>
+  <rect x="620" y="64" width="1" height="636" fill="rgba(212,175,106,0.12)"/>
+  <!-- Services title -->
+  <text x="640" y="106" font-family="Georgia, serif" font-size="13" fill="rgba(212,175,106,0.6)" letter-spacing="4">OUR SERVICES</text>
+  <!-- Service cards 2x2 -->
+  <!-- Card 1 -->
+  <rect x="636" y="120" width="256" height="130" rx="10" fill="rgba(212,175,106,0.05)" stroke="rgba(212,175,106,0.15)" stroke-width="1"/>
+  <rect x="636" y="120" width="256" height="3" rx="2" fill="url(#gold)"/>
+  <text x="660" y="156" font-family="Arial" font-size="22" fill="url(#gold)">🛡</text>
+  <text x="700" y="152" font-family="Arial" font-size="13" font-weight="700" fill="rgba(255,255,255,0.9)">Ceramic Coating</text>
+  <text x="660" y="176" font-family="Arial" font-size="12" fill="rgba(255,255,255,0.45)">9H hardness protection</text>
+  <text x="660" y="192" font-family="Arial" font-size="12" fill="rgba(255,255,255,0.45)">against scratches &amp; UV</text>
+  <text x="660" y="216" font-family="Arial" font-size="11" fill="rgba(212,175,106,0.6)">Starting at 2,500 EGP →</text>
+  <!-- Card 2 -->
+  <rect x="908" y="120" width="256" height="130" rx="10" fill="rgba(212,175,106,0.05)" stroke="rgba(212,175,106,0.15)" stroke-width="1"/>
+  <rect x="908" y="120" width="256" height="3" rx="2" fill="url(#gold)"/>
+  <text x="932" y="156" font-family="Arial" font-size="22" fill="url(#gold)">🎨</text>
+  <text x="972" y="152" font-family="Arial" font-size="13" font-weight="700" fill="rgba(255,255,255,0.9)">Paint Protection Film</text>
+  <text x="932" y="176" font-family="Arial" font-size="12" fill="rgba(255,255,255,0.45)">Self-healing TPU film</text>
+  <text x="932" y="192" font-family="Arial" font-size="12" fill="rgba(255,255,255,0.45)">invisible shield</text>
+  <text x="932" y="216" font-family="Arial" font-size="11" fill="rgba(212,175,106,0.6)">Starting at 4,000 EGP →</text>
+  <!-- Card 3 -->
+  <rect x="636" y="268" width="256" height="130" rx="10" fill="rgba(212,175,106,0.05)" stroke="rgba(212,175,106,0.15)" stroke-width="1"/>
+  <rect x="636" y="268" width="256" height="3" rx="2" fill="url(#gold)"/>
+  <text x="660" y="304" font-family="Arial" font-size="22" fill="url(#gold)">✨</text>
+  <text x="700" y="300" font-family="Arial" font-size="13" font-weight="700" fill="rgba(255,255,255,0.9)">Nano Detailing</text>
+  <text x="660" y="324" font-family="Arial" font-size="12" fill="rgba(255,255,255,0.45)">Deep clean &amp; nano-tech</text>
+  <text x="660" y="340" font-family="Arial" font-size="12" fill="rgba(255,255,255,0.45)">surface treatment</text>
+  <text x="660" y="364" font-family="Arial" font-size="11" fill="rgba(212,175,106,0.6)">Starting at 800 EGP →</text>
+  <!-- Card 4 -->
+  <rect x="908" y="268" width="256" height="130" rx="10" fill="rgba(212,175,106,0.05)" stroke="rgba(212,175,106,0.15)" stroke-width="1"/>
+  <rect x="908" y="268" width="256" height="3" rx="2" fill="url(#gold)"/>
+  <text x="932" y="304" font-family="Arial" font-size="22" fill="url(#gold)">🪟</text>
+  <text x="972" y="300" font-family="Arial" font-size="13" font-weight="700" fill="rgba(255,255,255,0.9)">Window Tinting</text>
+  <text x="932" y="324" font-family="Arial" font-size="12" fill="rgba(255,255,255,0.45)">Premium solar film</text>
+  <text x="932" y="340" font-family="Arial" font-size="12" fill="rgba(255,255,255,0.45)">UV &amp; heat rejection</text>
+  <text x="932" y="364" font-family="Arial" font-size="11" fill="rgba(212,175,106,0.6)">Starting at 600 EGP →</text>
+  <!-- Testimonial strip -->
+  <rect x="636" y="420" width="528" height="80" rx="10" fill="rgba(212,175,106,0.04)" stroke="rgba(212,175,106,0.1)" stroke-width="1"/>
+  <text x="660" y="450" font-family="Georgia, serif" font-size="13" fill="rgba(255,255,255,0.6)" font-style="italic">"The ceramic coating is flawless. My car looks better than</text>
+  <text x="660" y="468" font-family="Georgia, serif" font-size="13" fill="rgba(255,255,255,0.6)" font-style="italic">it did when I bought it. Absolutely professional service."</text>
+  <text x="660" y="490" font-family="Arial" font-size="11" fill="rgba(212,175,106,0.6)">— Ahmed K.  ⭐⭐⭐⭐⭐</text>
+  <!-- Stats row -->
+  <rect x="636" y="520" width="528" height="70" rx="10" fill="rgba(0,0,0,0.2)"/>
+  <text x="742" y="552" font-family="Arial" font-size="20" font-weight="700" fill="url(#gold)" text-anchor="middle">1000+</text>
+  <text x="742" y="570" font-family="Arial" font-size="10" fill="rgba(255,255,255,0.35)" text-anchor="middle">Cars Protected</text>
+  <line x1="840" y1="528" x2="840" y2="582" stroke="rgba(212,175,106,0.1)" stroke-width="1"/>
+  <text x="900" y="552" font-family="Arial" font-size="20" font-weight="700" fill="url(#gold)" text-anchor="middle">5 Yrs</text>
+  <text x="900" y="570" font-family="Arial" font-size="10" fill="rgba(255,255,255,0.35)" text-anchor="middle">Warranty</text>
+  <line x1="980" y1="528" x2="980" y2="582" stroke="rgba(212,175,106,0.1)" stroke-width="1"/>
+  <text x="1080" y="552" font-family="Arial" font-size="20" font-weight="700" fill="url(#gold)" text-anchor="middle">4.9 ★</text>
+  <text x="1080" y="570" font-family="Arial" font-size="10" fill="rgba(255,255,255,0.35)" text-anchor="middle">Rating</text>
+  <!-- WhatsApp button -->
+  <rect x="636" y="608" width="528" height="50" rx="10" fill="rgba(37,211,102,0.1)" stroke="rgba(37,211,102,0.25)" stroke-width="1"/>
+  <text x="900" y="640" font-family="Arial" font-size="13" font-weight="600" fill="rgba(37,211,102,0.9)" text-anchor="middle">📱 Book via WhatsApp — Quick Response Guaranteed</text>
+</svg>

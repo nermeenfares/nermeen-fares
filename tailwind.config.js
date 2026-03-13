@@ -20,15 +20,16 @@ module.exports = {
        xl: '1200px'
       },
       fontFamily:{
-        primary:"var(--font-jetbrainsMono)"
+        primary:"var(--font-openSans)"
       },
     
     extend: {
       colors:{
-        primary: "#00071e",
+        primary: "#0b0d10",
         accent:{
-          DEFAULT:"#ffffff",
-          hover:"#e9b28a"
+          DEFAULT:"hsl(191, 85%, 33%)",
+          hover:"#22d3ee",
+          secondary:"hsl(172, 66%, 50%)"
         }
       },
       keyframes: {

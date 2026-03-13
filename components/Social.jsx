@@ -13,7 +13,7 @@ const socials = [
   },
   {
     icon: <FaLinkedin />,
-    path: "LinkedIn: https://www.linkedin.com/in/nermeen-fares-5aa137204/"
+    path: "https://www.linkedin.com/in/nermeen-fares-5aa137204/"
   },
 ];
 
@@ -22,10 +22,14 @@ const Social = ({ containerStyles, iconStyles }) => {
     <div className={containerStyles}>
       {socials.map((item, index) => {
         return (
-          <Link href={item.path} key={index} passHref>
-            <div className={iconStyles} target="_blank" rel="noopener noreferrer">
-              {item.icon}
-            </div>
+          <Link
+            href={item.path}
+            key={index}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={iconStyles}
+          >
+            {item.icon}
           </Link>
         );
       })}
