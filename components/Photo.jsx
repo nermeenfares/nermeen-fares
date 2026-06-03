@@ -28,7 +28,7 @@ const Photo = () => {
           <Image
             src="/assets/nermo.png"
             priority
-            quality={100}
+            quality={80}
             fill
             alt="Nermeen Fares"
             className="object-contain"

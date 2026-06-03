@@ -1,19 +1,22 @@
 import Link from 'next/link';
 import React from 'react';
-import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaGitlab } from 'react-icons/fa';
 
 const socials = [
   {
     icon: <FaGithub />,
-    path: "https://github.com/nermeenmorgan"
+    path: "https://github.com/nermeenfares",
+    label: "GitHub"
   },
   {
-    icon: <FaTwitter />,
-    path: "https://twitter.com/yourusername"
+    icon: <FaGitlab />,
+    path: "https://gitlab.com/nermeenfares",
+    label: "GitLab"
   },
   {
     icon: <FaLinkedin />,
-    path: "https://www.linkedin.com/in/nermeen-fares-5aa137204/"
+    path: "https://www.linkedin.com/in/nermeen-fares-5aa137204/",
+    label: "LinkedIn"
   },
 ];
 
@@ -27,6 +30,7 @@ const Social = ({ containerStyles, iconStyles }) => {
             key={index}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={item.label}
             className={iconStyles}
           >
             {item.icon}

@@ -2,7 +2,8 @@ import { Open_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import PageTransition from "@/components/PageTransition";
-import StairTransition from "@/components/StairTransition";
+import CustomCursor from "@/components/CustomCursor";
+import Script from "next/script";
 
 const openSans = Open_Sans({
   subsets: ["latin"],
@@ -11,20 +12,63 @@ const openSans = Open_Sans({
 });
 
 export const metadata = {
-  title: "Nermeen Fares",
-  description: "Nermeen Fares Portfolio",
+  title: "Nermeen Fares | Front-End Developer",
+  description: "Nermeen Fares Portfolio - Front-End Web Developer specializing in React and Next.js",
+  keywords: ["front-end developer", "React developer", "Next.js developer", "web developer", "portfolio", "Nermeen Fares", "Egypt", "TypeScript", "JavaScript"],
+  authors: [{ name: "Nermeen Fares" }],
+  creator: "Nermeen Fares",
+  metadataBase: new URL("https://nermeenfares.com"),
+  openGraph: {
+    title: "Nermeen Fares | Front-End Developer",
+    description: "Front-End Web Developer specializing in React, Next.js, and TypeScript. Building fast, polished web experiences.",
+    url: "https://nermeenfares.com",
+    siteName: "Nermeen Fares",
+    locale: "en_US",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Nermeen Fares Portfolio" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nermeen Fares | Front-End Developer",
+    description: "Front-End Web Developer specializing in React, Next.js, and TypeScript.",
+    images: ["/og-image.png"],
+    creator: "@nermeenfares",
+  },
+  robots: { index: true, follow: true },
+  alternates: { canonical: "https://nermeenfares.com" },
 };
 
 export default function RootLayout({ children }) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Nermeen Fares",
+    url: "https://nermeenfares.com",
+    image: "/assets/nermo.png",
+    jobTitle: "Front-End Web Developer",
+    description: "Front-End Web Developer specializing in React, Next.js, and TypeScript.",
+    sameAs: [
+      "https://github.com/nermeenfares",
+      "https://www.linkedin.com/in/nermeen-fares",
+      "https://gitlab.com/nermeenfares",
+    ],
+    knowsAbout: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "Front-End Development"],
+    email: "nermen.morgan99@gmail.com",
+    address: { "@type": "PostalAddress", addressLocality: "Giza", addressCountry: "Egypt" },
+  };
+
   return (
     <html lang="en" className="scroll-smooth">
       <body className={openSans.variable}>
+        <Script id="json-ld" type="application/ld+json" strategy="beforeInteractive">
+          {JSON.stringify(jsonLd)}
+        </Script>
+        <CustomCursor />
         <Header />
-        <StairTransition />
         <PageTransition>
-          <div className="pt-16">
+          <main className="pt-16 min-h-screen">
             {children}
-          </div>
+          </main>
         </PageTransition>
       </body>
     </html>

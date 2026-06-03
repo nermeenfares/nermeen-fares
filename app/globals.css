@@ -68,6 +68,11 @@
 
 @layer components {
 
+  /* Consistent section spacing */
+  .section-padding {
+    @apply py-16 md:py-20;
+  }
+
   /* Glassmorphism card */
   .glass-card {
     background-color: rgba(19, 24, 27, 0.7);
@@ -131,4 +136,24 @@
   background-image: radial-gradient(900px 700px at 70% 0%,
       rgba(25, 75, 85, 0.08) 0%,
       rgba(25, 75, 85, 0) 70%);
+}
+
+/* Hide default cursor completely so only the custom cursor shows */
+@media (pointer: fine) {
+  *, *::before, *::after {
+    cursor: none !important;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
