@@ -106,7 +106,7 @@ const PhotoOrbit = () => {
   }, []);
 
   return (
-    <div className="relative w-[250px] sm:w-[300px] xl:w-[506px] h-[250px] sm:h-[300px] xl:h-[506px]">
+    <div className="relative w-[220px] sm:w-[260px] xl:w-[360px] h-[220px] sm:h-[260px] xl:h-[360px]">
       <div className="absolute inset-0 z-10">
         <Photo />
       </div>

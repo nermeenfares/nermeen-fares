@@ -67,7 +67,7 @@ export default function RootLayout({ children }) {
         <CustomCursor />
         <Header />
         <PageTransition>
-          <main className="pt-16 min-h-screen">
+          <main className="min-h-screen">
             {children}
           </main>
         </PageTransition>
