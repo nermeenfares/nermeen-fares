@@ -1,7 +1,6 @@
 import { Open_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
-import PageTransition from "@/components/PageTransition";
 import CustomCursor from "@/components/CustomCursor";
 import Script from "next/script";
 
@@ -66,11 +65,9 @@ export default function RootLayout({ children }) {
         </Script>
         <CustomCursor />
         <Header />
-        <PageTransition>
-          <main className="pt-16 min-h-screen">
-            {children}
-          </main>
-        </PageTransition>
+        <main className="pt-16 min-h-screen">
+          {children}
+        </main>
       </body>
     </html>
   );

@@ -143,6 +143,17 @@
   *, *::before, *::after {
     cursor: none !important;
   }
+
+  /* Hide custom cursor on touch / coarse-pointer devices */
+  .custom-cursor {
+    display: block;
+  }
+}
+
+@media (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
 }
 
 /* Respect reduced motion preferences */

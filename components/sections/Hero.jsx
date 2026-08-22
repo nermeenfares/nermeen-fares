@@ -15,9 +15,9 @@ const Hero = () => {
       animation: `float ${10 + i * 3}s ease-in-out infinite alternate`,
       animationDelay: `${i * 1.5}s`,
     })),
-  []);
+    []);
   const handleDownload = () => {
-    window.open("https://drive.google.com/file/d/1_EjvT2nVy6XsPRmpqSqYBzxdODSay62C/view?usp=sharing");
+    window.open("https://drive.google.com/file/d/19iToWvd2vUWRq3gyMg_GJTZjtDoU35Xf/view?usp=sharing");
   };
 
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
