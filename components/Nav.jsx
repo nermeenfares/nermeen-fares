@@ -52,8 +52,9 @@ const Nav = () => {
             key={index}
             href={link.path}
             onClick={(e) => handleClick(e, link.path)}
+            aria-current={isActive ? "true" : undefined}
             className={`
-              text-sm font-medium transition-all duration-200 relative
+              text-sm font-medium transition-all duration-200 relative py-1
               ${isActive
                 ? "text-[#22d3ee]"
                 : "text-white/80 hover:text-white"

@@ -21,7 +21,14 @@ const Experience = () => {
           {experience.map((item, index) => (
             <motion.div key={index} custom={index} initial="hidden" whileInView="visible" viewport={{ once: true }}
               variants={fadeInUp} className="glass-card p-6 group hover:border-[#22d3ee]/20 transition-all duration-300">
-              <span className="text-[#22d3ee] text-xs font-semibold tracking-widest uppercase block mb-3">{item.duration}</span>
+              <div className="flex items-start justify-between gap-3 mb-3">
+                <span className="text-[#22d3ee] text-xs font-semibold tracking-widest uppercase">{item.duration}</span>
+                {item.featured && (
+                  <span className="text-[10px] font-bold tracking-widest uppercase bg-[#22d3ee]/15 border border-[#22d3ee]/40 text-[#22d3ee] px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                    Featured
+                  </span>
+                )}
+              </div>
               <h3 className="text-lg font-semibold mb-2 text-white group-hover:text-[#22d3ee] transition-colors">{item.position}</h3>
               <div className="flex items-center gap-2 mb-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#22d3ee] flex-shrink-0" />

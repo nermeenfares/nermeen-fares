@@ -17,11 +17,11 @@ export const metadata = {
   keywords: ["front-end developer", "React developer", "Next.js developer", "web developer", "portfolio", "Nermeen Fares", "Egypt", "TypeScript", "JavaScript"],
   authors: [{ name: "Nermeen Fares" }],
   creator: "Nermeen Fares",
-  metadataBase: new URL("https://nermeenfares.com"),
+  metadataBase: new URL("https://nermeen-fares2000.vercel.app"),
   openGraph: {
     title: "Nermeen Fares | Front-End Developer",
     description: "Front-End Web Developer specializing in React, Next.js, and TypeScript. Building fast, polished web experiences.",
-    url: "https://nermeenfares.com",
+    url: "https://nermeen-fares2000.vercel.app",
     siteName: "Nermeen Fares",
     locale: "en_US",
     type: "website",
@@ -35,7 +35,8 @@ export const metadata = {
     creator: "@nermeenfares",
   },
   robots: { index: true, follow: true },
-  alternates: { canonical: "https://nermeenfares.com" },
+  alternates: { canonical: "https://nermeen-fares2000.vercel.app" },
+  icons: { icon: "/favicon.svg", type: "image/svg+xml" },
 };
 
 export default function RootLayout({ children }) {
@@ -43,7 +44,7 @@ export default function RootLayout({ children }) {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Nermeen Fares",
-    url: "https://nermeenfares.com",
+    url: "https://nermeen-fares2000.vercel.app",
     image: "/assets/nermo.png",
     jobTitle: "Front-End Web Developer",
     description: "Front-End Web Developer specializing in React, Next.js, and TypeScript.",

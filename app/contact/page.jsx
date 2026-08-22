@@ -62,10 +62,11 @@ const Contact = () => {
         "service_m3hrc8c", // paste your ServiceID here (you'll get one when your service is created).
         "template_y17rbse", // paste your TemplateID here (you'll find it under email templates).
         {
-          from_name: form.name,
-          to_name: "Nermeen", // put your name here.
+          from_name: form.fname + " " + form.lname,
+          to_name: "Nermeen",
           from_email: form.email,
-          to_email: "nermen.morgan99@gmail.com", //put your email here.
+          to_email: "nermen.morgan99@gmail.com",
+          phone: form.phone,
           message: form.message,
         },
         "Dfe5VG7z0Gur6dA6j" //paste your Public Key here. You'll get it in your profile section.

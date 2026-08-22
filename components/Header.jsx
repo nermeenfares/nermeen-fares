@@ -29,10 +29,7 @@ const Header = () => {
 
   return (
     <header
-      className={`text-white fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-        ? "py-4 xl:py-5 bg-transparent backdrop-blur-lg border-b border-white/[0.06]"
-        : "py-6 xl:py-8 bg-transparent backdrop-blur-lg border-b border-white/[0.06]"
-        }`}
+      className="text-white fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 xl:py-5 bg-transparent backdrop-blur-lg border-b border-white/[0.06]"
     >
       <div className="container mx-auto flex justify-between items-center">
         <a href="/" onClick={handleLogoClick} className="cursor-pointer">
@@ -41,10 +38,14 @@ const Header = () => {
           </h1>
         </a>
         {/* desktop navbar */}
-        <div className="hidden xl:flex items-center gap-8 -translate-y-0.5">
+        <div className="hidden xl:flex items-center gap-8">
           <Nav />
-          <a href="#contact" onClick={handleContactClick}>
-            <Button className="btn-cyan px-4 py-1 text-xs font-semibold rounded-lg h-8">
+          <a
+            href="#contact"
+            onClick={handleContactClick}
+            className="inline-flex items-center self-center"
+          >
+            <Button className="btn-cyan px-5 py-2 text-xs font-semibold rounded-lg leading-none">
               Get in Touch
             </Button>
           </a>

@@ -57,8 +57,11 @@ const Hero = () => {
               </span>
             </h1>
             <p className="text-base text-[#22d3ee] font-semibold mb-3 tracking-widest uppercase">Front-End Developer</p>
+            <p className="max-w-[560px] mb-3 text-white/85 text-base md:text-lg font-medium leading-relaxed">
+              Results-driven Front-End Developer with 3+ years engineering high-performance React, Next.js, and TypeScript applications for AI platforms and enterprise systems.
+            </p>
             <p className="max-w-[520px] mb-8 text-white/55 text-base leading-relaxed">
-              I build fast, polished web experiences using React, Next.js, and TypeScript. I care about the details — clean code, smooth interactions, and interfaces that users actually enjoy.
+              I care about the details — clean code, smooth interactions, and interfaces that users actually enjoy. Featured Speaker at Google I/O Extended MENA.
             </p>
             <div className="flex flex-col sm:flex-row items-center gap-4">
               <button onClick={() => scrollTo("contact")} aria-label="Let's Work Together" className="btn-cyan px-7 py-3 text-sm rounded-lg font-semibold">

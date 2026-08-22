@@ -59,10 +59,27 @@ const Projects = () => {
               </div>
 
               <div className="flex-1">
-                <h3 className="text-2xl font-bold mb-3 text-white group-hover:text-[#22d3ee] transition-colors duration-300">
-                  {project.title}
-                </h3>
+                <div className="flex items-center gap-2 mb-3 flex-wrap">
+                  <h3 className="text-2xl font-bold text-white group-hover:text-[#22d3ee] transition-colors duration-300">
+                    {project.title}
+                  </h3>
+                  {project.featured && (
+                    <span className="text-[10px] font-bold tracking-widest uppercase bg-[#22d3ee]/15 border border-[#22d3ee]/40 text-[#22d3ee] px-2.5 py-1 rounded-full whitespace-nowrap">
+                      Selected Project
+                    </span>
+                  )}
+                </div>
                 <p className="text-white/55 mb-5 leading-relaxed text-sm">{project.des}</p>
+                {project.metrics && (
+                  <div className="flex flex-wrap gap-2 mb-5">
+                    {project.metrics.map((m, i) => (
+                      <div key={i} className="flex items-baseline gap-2 bg-[#22d3ee]/5 border border-[#22d3ee]/20 rounded-lg px-3 py-2">
+                        <span className="text-[#22d3ee] text-lg font-bold leading-none">{m.value}</span>
+                        <span className="text-white/55 text-[11px] leading-tight">{m.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
                 <div className="flex flex-wrap gap-2 mb-6">
                   {project.stack.map((tech, i) => (
                     <span
