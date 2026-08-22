@@ -46,7 +46,7 @@
   }
 
   .h1 {
-    @apply text-[40px] xl:text-[58px] leading-[1.1] font-semibold tracking-tight;
+    @apply text-[48px] xl:text-[80px] leading-[1.1] font-semibold tracking-tight;
   }
 
   .h2 {
