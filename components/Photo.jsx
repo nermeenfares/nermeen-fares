@@ -13,7 +13,7 @@ const Photo = () => {
         className="relative"
       >
         {/* Circle with subtle glow */}
-        <div className="w-[250px] sm:w-[300px] xl:w-[506px] h-[250px] sm:h-[300px] xl:h-[506px] rounded-full border-[4px] border-[#22d3ee]/30 shadow-[0_0_40px_rgba(34,211,238,0.1)] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+        <div className="w-[200px] sm:w-[240px] xl:w-[380px] h-[200px] sm:h-[240px] xl:h-[380px] rounded-full border-[3px] border-[#22d3ee]/30 shadow-[0_0_40px_rgba(34,211,238,0.1)] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
 
         {/* Image Container */}
         <motion.div
@@ -23,7 +23,7 @@ const Photo = () => {
             scale: 1,
             transition: { delay: 1, duration: 0.5, ease: "easeOut" },
           }}
-          className="w-[248px] sm:w-[298px] h-[248px] sm:h-[298px] xl:w-[498px] xl:h-[498px] mix-blend-lighten relative z-10"
+          className="w-[196px] sm:w-[236px] h-[196px] sm:h-[236px] xl:w-[372px] xl:h-[372px] mix-blend-lighten relative z-10"
         >
           <Image
             src="/assets/nermo.png"
@@ -32,7 +32,7 @@ const Photo = () => {
             fill
             alt="Nermeen Fares"
             className="object-contain"
-            sizes="(max-width: 640px) 250px, (max-width: 768px) 300px, 498px"
+            sizes="(max-width: 640px) 200px, (max-width: 768px) 240px, 372px"
           />
         </motion.div>
       </motion.div>
