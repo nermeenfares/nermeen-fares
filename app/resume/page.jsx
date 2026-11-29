@@ -28,12 +28,15 @@ const experience = {
   items: [
     { company: "Genesis AI", position: "Front-End Developer", duration: "10/2025 – Present", location: "Cairo, Egypt" },
     { company: "SpaceEcho", position: "Front-End Developer", duration: "01/2025 – 08/2025", location: "Remote, Egypt" },
-    { company: "Elnady Engineering", position: "Front-End Engineer", duration: "02/2025 – 04/2025", location: "Cairo, Egypt" },
-    { company: "Red Robot", position: "Front-End Engineer", duration: "03/2024 – 05/2024", location: "Remote, US" },
+    { company: "Elnady Engineering", position: "Front-End Developer", duration: "02/2025 – 04/2025", location: "Cairo, Egypt" },
+    { company: "Red Robot", position: "Front-End Developer", duration: "03/2024 – 05/2024", location: "Remote, US" },
     { company: "Blackrock Technologies", position: "Front-End Developer", duration: "01/2023 – 12/2024", location: "Remote, UAE" },
-    { company: "Instar Group", position: "React.js Intern", duration: "06/2023 – 08/2023", location: "Tunisia" },
   ],
 };
+
+const earlyExperience = [
+  { company: "Instar Group", position: "React.js Intern", duration: "06/2023 – 08/2023", location: "Tunisia" },
+];
 
 const education = {
   title: "Education",
@@ -164,6 +167,22 @@ const Resume = () => {
                     </li>
                   ))}
                 </ul>
+                <div className="mt-2">
+                  <h3 className="text-xs font-mono font-semibold uppercase tracking-widest text-stone-400 mb-3">Early Experience</h3>
+                  <ul className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    {earlyExperience.map((item, index) => (
+                      <li key={index} className="p-5 bg-[#f5f1ea] border border-[#e7e2d9] rounded flex flex-col gap-1.5">
+                        <span className="text-xs font-mono text-stone-400 font-medium">{item.duration}</span>
+                        <h3 className="font-serif text-lg text-stone-700 leading-snug">{item.position}</h3>
+                        <div className="flex items-center gap-2 mt-0.5 flex-wrap">
+                          <span className="w-1.5 h-1.5 rounded-full bg-stone-400 flex-shrink-0" />
+                          <p className="text-stone-500 text-sm">{item.company}</p>
+                          {item.location && <p className="text-stone-400 text-xs">— {item.location}</p>}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             )}
 
