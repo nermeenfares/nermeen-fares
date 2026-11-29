@@ -1,30 +1,29 @@
 import { services } from "@/lib/data";
-import { motion } from "framer-motion";
-
-const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i) => ({
-    opacity: 1, y: 0,
-    transition: { delay: i * 0.08, duration: 0.45, ease: "easeOut" },
-  }),
-};
 
 const Services = () => {
   return (
-    <section id="services" className="py-20">
+    <section id="services" className="py-10 md:py-14 border-b border-[#e7e2d9]/70">
       <div className="container mx-auto">
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }}
-          className="text-center mb-3"><span className="section-badge">What I Offer</span></motion.div>
-        <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-          transition={{ duration: 0.5 }} className="h2 text-center mb-12 text-white">Services</motion.h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
+        <div className="text-center mb-2">
+          <span className="editorial-tag">What I Offer</span>
+        </div>
+        <h2 className="h2 text-center mb-6 md:mb-8 text-stone-900">Services &amp; Consultations</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {services.map((service, index) => (
-            <motion.div key={index} custom={index} initial="hidden" whileInView="visible" viewport={{ once: true }}
-              variants={fadeInUp} className="glass-card p-6 group hover:border-[#22d3ee]/20 hover:shadow-[0_0_30px_rgba(34,211,238,0.06)] transition-all duration-300">
-              <span className="text-4xl font-extrabold text-white/[0.04] group-hover:text-white/[0.07] transition-colors leading-none block mb-4">{service.num}</span>
-              <h3 className="text-base font-bold mb-2 text-white group-hover:text-[#22d3ee] transition-colors duration-300">{service.title}</h3>
-              <p className="text-white/45 text-sm leading-relaxed">{service.des}</p>
-            </motion.div>
+            <div
+              key={index}
+              className="p-6 bg-white border border-[#e7e2d9] rounded shadow-[2px_2px_0px_#e7e2d9] hover:border-[#d9532f] transition-all flex flex-col justify-between"
+            >
+              <div>
+                <span className="text-3xl font-serif font-bold text-stone-900/10 leading-none block mb-4">
+                  {service.num}
+                </span>
+                <h3 className="text-lg font-serif font-medium mb-2 text-stone-900">
+                  {service.title}
+                </h3>
+                <p className="text-stone-600 text-sm leading-relaxed">{service.des}</p>
+              </div>
+            </div>
           ))}
         </div>
       </div>

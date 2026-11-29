@@ -1,4 +1,4 @@
-/** @type {import('tailwindcss').Config} */
+/** @type {import('next').Config} */
 module.exports = {
   darkMode: ["class"],
   content: [
@@ -11,42 +11,41 @@ module.exports = {
   theme: {
     container: {
       center: true,
-      padding: "15px",
+      padding: "20px",
     },
-      screens: {
-       sm: '640px',
-       md: '760px',
-       lg: '960px',
-       xl: '1200px'
-      },
-      fontFamily:{
-        primary:"var(--font-openSans)"
-      },
-    
+    screens: {
+      sm: '640px',
+      md: '768px',
+      lg: '1024px',
+      xl: '1200px',
+    },
+    fontFamily: {
+      primary: ["var(--font-openSans)", "sans-serif"],
+      serif: ["var(--font-serif)", "Georgia", "Cambria", "Times New Roman", "serif"],
+    },
     extend: {
-      colors:{
-        primary: "#0b0d10",
-        accent:{
-          DEFAULT:"hsl(191, 85%, 33%)",
-          hover:"#22d3ee",
-          secondary:"hsl(172, 66%, 50%)"
-        }
-      },
-      keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
+      colors: {
+        paper: {
+          bg: "#fcfbf9",
+          card: "#ffffff",
+          tint: "#f5f1ea",
+          border: "#e7e2d9",
         },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
+        ink: {
+          DEFAULT: "#1c1917",
+          muted: "#57534e",
+          faint: "#a8a29e",
+        },
+        accent: {
+          DEFAULT: "#d9532f",
+          hover: "#b83d1c",
+          subtle: "#fbebe7",
         },
       },
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
+      borderRadius: {
+        DEFAULT: "0.375rem",
       },
     },
   },
   plugins: [require("tailwindcss-animate")],
-}
+};

@@ -1,44 +1,41 @@
 import { experience } from "@/lib/data";
-import { motion } from "framer-motion";
-
-const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i) => ({
-    opacity: 1, y: 0,
-    transition: { delay: i * 0.1, duration: 0.5, ease: "easeOut" },
-  }),
-};
 
 const Experience = () => {
   return (
-    <section id="experience" className="py-20">
+    <section id="experience" className="py-10 md:py-14 border-b border-[#e7e2d9]/70">
       <div className="container mx-auto">
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }}
-          className="text-center mb-3"><span className="section-badge">My Journey</span></motion.div>
-        <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-          transition={{ duration: 0.5 }} className="h2 text-center mb-12 text-white">Experience</motion.h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
+        <div className="text-center mb-2">
+          <span className="editorial-tag">My Journey</span>
+        </div>
+        <h2 className="h2 text-center mb-6 md:mb-8 text-stone-900">Experience</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
           {experience.map((item, index) => (
-            <motion.div key={index} custom={index} initial="hidden" whileInView="visible" viewport={{ once: true }}
-              variants={fadeInUp} className="glass-card p-6 group hover:border-[#22d3ee]/20 transition-all duration-300">
+            <div
+              key={index}
+              className="p-6 bg-white border border-[#e7e2d9] rounded shadow-[2px_2px_0px_#e7e2d9] hover:border-[#d9532f] transition-colors"
+            >
               <div className="flex items-start justify-between gap-3 mb-3">
-                <span className="text-[#22d3ee] text-xs font-semibold tracking-widest uppercase">{item.duration}</span>
+                <span className="text-xs font-mono text-[#d9532f] font-semibold tracking-wider uppercase">
+                  {item.duration}
+                </span>
                 {item.featured && (
-                  <span className="text-[10px] font-bold tracking-widest uppercase bg-[#22d3ee]/15 border border-[#22d3ee]/40 text-[#22d3ee] px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                  <span className="text-[10px] font-mono font-bold tracking-widest uppercase bg-[#fbebe7] border border-[#f5c6bb] text-[#d9532f] px-2.5 py-0.5 rounded">
                     Featured
                   </span>
                 )}
               </div>
-              <h3 className="text-lg font-semibold mb-2 text-white group-hover:text-[#22d3ee] transition-colors">{item.position}</h3>
-              <div className="flex items-center gap-2 mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#22d3ee] flex-shrink-0" />
-                <p className="text-white/45 text-sm">{item.company}</p>
-                {item.location && <span className="text-white/25 text-xs">— {item.location}</span>}
+              <h3 className="font-serif text-xl font-medium text-stone-900 mb-2">
+                {item.position}
+              </h3>
+              <div className="flex items-center gap-2 mb-3 text-sm text-stone-600 font-mono">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#d9532f] flex-shrink-0" />
+                <span>{item.company}</span>
+                {item.location && <span className="text-stone-400">— {item.location}</span>}
               </div>
               {item.des && (
-                <p className="text-white/40 text-sm leading-relaxed">{item.des}</p>
+                <p className="text-stone-600 text-sm leading-relaxed">{item.des}</p>
               )}
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

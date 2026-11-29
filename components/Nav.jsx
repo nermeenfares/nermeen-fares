@@ -1,9 +1,9 @@
 "use client";
-
-import Link from "next/link";
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-const links = [
+const sectionLinks = [
   { name: "About", path: "#about" },
   { name: "Experience", path: "#experience" },
   { name: "Skills", path: "#skills" },
@@ -13,61 +13,73 @@ const links = [
 ];
 
 const Nav = () => {
-  const [activeSection, setActiveSection] = useState("");
+  const [activeSection, setActiveSection] = useState("#about");
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = links.map(link => link.path.substring(1));
-      const scrollPosition = window.scrollY + 100;
+    if (!isHome) return;
 
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sections[i]);
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 120;
+
+      for (let i = sectionLinks.length - 1; i >= 0; i--) {
+        const id = sectionLinks[i].path.substring(1);
+        const section = document.getElementById(id);
         if (section && section.offsetTop <= scrollPosition) {
-          setActiveSection(`#${sections[i]}`);
-          break;
+          setActiveSection(sectionLinks[i].path);
+          return;
         }
       }
+      setActiveSection("#about");
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isHome]);
 
-  const handleClick = (e, path) => {
+  const handleSectionClick = (e, path) => {
+    if (!isHome) return;
     e.preventDefault();
-    const targetId = path.substring(1);
-    const element = document.getElementById(targetId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    const element = document.getElementById(path.substring(1));
+    if (element) element.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
-    <nav className="flex gap-6">
-      {links.map((link, index) => {
-        const isActive = activeSection === link.path;
+    <nav className="flex gap-6 items-center">
+      {sectionLinks.map((link, index) => {
+        const isActive = isHome && activeSection === link.path;
         return (
           <a
             key={index}
-            href={link.path}
-            onClick={(e) => handleClick(e, link.path)}
-            aria-current={isActive ? "true" : undefined}
-            className={`
-              text-sm font-medium transition-all duration-200 relative py-1
-              ${isActive
-                ? "text-[#22d3ee]"
-                : "text-white/80 hover:text-white"
-              }
-            `}
+            href={isHome ? link.path : `/${link.path}`}
+            onClick={(e) => handleSectionClick(e, link.path)}
+            aria-current={isActive ? "location" : undefined}
+            className={`text-xs uppercase tracking-wider font-mono transition-colors duration-150 relative py-1 ${
+              isActive ? "text-[#b83d1c] font-semibold" : "text-stone-700 hover:text-[#d9532f]"
+            }`}
           >
             {link.name}
             {isActive && (
-              <span className="absolute -bottom-1 left-0 right-0 h-[2px] bg-[#22d3ee] rounded-full" />
+              <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#d9532f] rounded-full" />
             )}
           </a>
         );
       })}
+
+      <Link
+        href="/resume"
+        aria-current={pathname === "/resume" ? "page" : undefined}
+        className={`text-xs uppercase tracking-wider font-mono transition-colors duration-150 relative py-1 ${
+          pathname === "/resume" ? "text-[#b83d1c] font-semibold" : "text-stone-700 hover:text-[#d9532f]"
+        }`}
+      >
+        Resume
+        {pathname === "/resume" && (
+          <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#d9532f] rounded-full" />
+        )}
+      </Link>
     </nav>
   );
 };

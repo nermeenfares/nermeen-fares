@@ -1,5 +1,4 @@
 import { speaking } from "@/lib/data";
-import { motion } from "framer-motion";
 import { FaMicrophoneAlt, FaHandsHelping, FaUsers } from "react-icons/fa";
 
 const roleIcons = {
@@ -8,42 +7,36 @@ const roleIcons = {
   "Team Leader": <FaUsers />,
 };
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i) => ({
-    opacity: 1, y: 0,
-    transition: { delay: i * 0.1, duration: 0.5, ease: "easeOut" },
-  }),
-};
-
 const Speaking = () => {
   return (
-    <section id="speaking" className="py-20">
+    <section id="speaking" className="py-10 md:py-14 border-b border-[#e7e2d9]/70">
       <div className="container mx-auto">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-          transition={{ duration: 0.5 }} className="text-center mb-3">
-          <span className="section-badge">Beyond the Code</span>
-        </motion.div>
-        <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }} className="h2 text-center mb-12 text-white">
+        <div className="text-center mb-2">
+          <span className="editorial-tag">Beyond the Code</span>
+        </div>
+        <h2 className="h2 text-center mb-6 md:mb-8 text-stone-900">
           Speaking &amp; Community
-        </motion.h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
           {speaking.map((item, index) => (
-            <motion.div key={index} custom={index} initial="hidden" whileInView="visible" viewport={{ once: true }}
-              variants={fadeInUp} className="glass-card p-6 group hover:border-[#22d3ee]/20 transition-all duration-300">
+            <div
+              key={index}
+              className="p-6 bg-white border border-[#e7e2d9] rounded shadow-[2px_2px_0px_#e7e2d9] hover:border-[#d9532f] transition-all"
+            >
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 flex-shrink-0 rounded-lg bg-[#22d3ee]/10 border border-[#22d3ee]/20 flex items-center justify-center text-[#22d3ee] text-xl group-hover:bg-[#22d3ee]/20 transition-all duration-300">
+                <div className="w-12 h-12 flex-shrink-0 rounded bg-[#f5f1ea] border border-[#e7e2d9] flex items-center justify-center text-[#d9532f] text-xl">
                   {roleIcons[item.role] || <FaMicrophoneAlt />}
                 </div>
                 <div className="flex-1">
-                  <span className="text-[#22d3ee] text-xs font-semibold tracking-widest uppercase block mb-2">{item.year}</span>
-                  <h3 className="text-lg font-semibold mb-1 text-white group-hover:text-[#22d3ee] transition-colors">{item.event}</h3>
-                  <p className="text-[#22d3ee]/80 text-xs font-semibold uppercase tracking-wider mb-2">{item.role}</p>
-                  <p className="text-white/45 text-sm leading-relaxed">{item.topic}</p>
+                  <div className="flex items-baseline justify-between gap-2 mb-1">
+                    <span className="text-[#d9532f] text-xs font-mono font-semibold tracking-widest uppercase">{item.year}</span>
+                    <span className="text-stone-500 text-xs font-mono uppercase">{item.role}</span>
+                  </div>
+                  <h3 className="text-lg font-serif font-medium mb-1 text-stone-900">{item.event}</h3>
+                  <p className="text-stone-600 text-sm leading-relaxed">{item.topic}</p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

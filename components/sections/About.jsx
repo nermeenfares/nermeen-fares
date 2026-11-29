@@ -1,25 +1,20 @@
-import { motion } from "framer-motion";
-
 const About = () => {
   return (
-    <section id="about" className="py-20 section-glow">
+    <section id="about" className="py-10 md:py-14 border-b border-[#e7e2d9]/70">
       <div className="container mx-auto">
         <div className="max-w-4xl mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            transition={{ duration: 0.5 }} className="text-center mb-3">
-            <span className="section-badge">Who I Am</span>
-          </motion.div>
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }} className="h2 text-center mb-10 text-white">About Me</motion.h2>
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }} className="glass-card p-8 md:p-10 hover:border-[#22d3ee]/20 transition-all duration-300">
-            <p className="text-white/65 text-base leading-relaxed mb-5">
-              Results-driven Front-End Developer with 3+ years of experience engineering high-performance React, Next.js, and TypeScript applications for AI platforms and enterprise systems. Featured Speaker at Google I/O Extended MENA, with a strong background in optimizing frontend architecture — cutting bundle sizes by 40% and improving LCP by 35%.
+          <div className="text-center mb-2">
+            <span className="editorial-tag">Who I Am</span>
+          </div>
+          <h2 className="h2 text-center mb-6 md:mb-8 text-stone-900">About Me</h2>
+          <div className="p-6 md:p-8 bg-white border border-[#e7e2d9] rounded shadow-[2px_2px_0px_#e7e2d9]">
+            <p className="text-stone-700 text-base md:text-lg leading-relaxed mb-6 font-medium">
+              While building the auth flow at Genesis AI, I noticed our Zustand persist middleware was serializing the entire registration store to sessionStorage — including the password. Nobody flagged it. I redesigned the state shape, added an explicit whitelist, and documented why. That&apos;s how I work.
             </p>
-            <p className="text-white/65 text-base leading-relaxed">
-              Expert in real-time data streaming, scalable state management, and modular UI design systems. I think beyond the Figma file — owning user flow, performance, and maintainability across every layer of the front-end stack.
+            <p className="text-stone-600 text-base md:text-lg leading-relaxed">
+              I&apos;ve shipped across 17 feature domains on a 6-person team — auth, RFPs, proposals, contracts, real-time dashboards — with React Query, TypeScript, and RTL support across four languages. I write specs before I open the editor, and I document the non-obvious so the next developer doesn&apos;t have to guess. Featured Speaker at Google I/O Extended MENA.
             </p>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

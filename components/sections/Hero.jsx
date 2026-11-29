@@ -1,88 +1,79 @@
 "use client";
-import { useMemo } from "react";
+import Link from "next/link";
 import Social from "@/components/Social";
-import PhotoOrbit from "@/components/PhotoOrbit";
-import { FiDownload } from "react-icons/fi";
-import { motion } from "framer-motion";
+import Photo from "@/components/Photo";
+import Stats from "@/components/Stats";
+import { FiArrowUpRight, FiFileText } from "react-icons/fi";
 
 const Hero = () => {
-  const orbs = useMemo(() =>
-    [...Array(5)].map((_, i) => ({
-      width: `${Math.random() * 180 + 70}px`,
-      height: `${Math.random() * 180 + 70}px`,
-      top: `${Math.random() * 100}%`,
-      left: `${Math.random() * 100}%`,
-      animation: `float ${10 + i * 3}s ease-in-out infinite alternate`,
-      animationDelay: `${i * 1.5}s`,
-    })),
-  []);
-  const handleDownload = () => {
-    window.open("https://drive.google.com/file/d/19iToWvd2vUWRq3gyMg_GJTZjtDoU35Xf/view?usp=sharing");
+  const scrollTo = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-
   return (
-    <section id="home" className="relative min-h-screen flex items-center py-12 xl:py-14 overflow-hidden">
-      <div className="absolute inset-0 hero-glow pointer-events-none" />
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {orbs.map((orb, i) => (
-          <div key={i} className="absolute rounded-full opacity-[0.06]"
-            style={{
-              width: orb.width,
-              height: orb.height,
-              background: "radial-gradient(circle, #22d3ee, transparent)",
-              top: orb.top,
-              left: orb.left,
-              animation: orb.animation,
-              animationDelay: orb.animationDelay,
-            }}
-          />
-        ))}
-      </div>
+    <section
+      id="home"
+      className="flex flex-col min-h-[100svh] pt-12 sm:pt-20 border-b border-[#e7e2d9]/80"
+    >
+      <div className="container mx-auto flex-1 flex items-center pt-2 pb-6 sm:py-8">
+        <div className="w-full flex flex-col-reverse lg:flex-row items-center justify-between gap-6 sm:gap-8 lg:gap-14">
+          <div className="flex-1 max-w-2xl text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#f5f1ea] border border-[#e7e2d9] text-xs font-mono text-stone-700 mb-4">
+              <span className="w-2 h-2 rounded-full bg-emerald-600" aria-hidden="true" />
+              <span>Available for Work · Cairo, Egypt (GMT+2)</span>
+            </div>
 
-      <div className="container mx-auto relative z-10">
-        <div className="flex flex-col xl:flex-row items-center justify-between gap-8 xl:gap-10">
-          <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="text-center xl:text-left flex-1">
-            <span className="section-badge">Available for Work</span>
-            <h1 className="text-[34px] sm:text-[40px] xl:text-[50px] leading-[1.05] font-semibold tracking-tight mb-4 text-white">
+            <h1 className="h1 mb-2.5">
               Hi, I&apos;m <br />
-              <span className="text-[#22d3ee] relative inline-block">
+              <span className="text-[#d9532f] font-sans font-bold tracking-tight">
                 Nermeen Fares
-                <svg className="absolute -bottom-2 left-0 w-full" height="4" viewBox="0 0 300 4" fill="none">
-                  <path d="M0 2 Q75 4 150 2 Q225 0 300 2" stroke="#22d3ee" strokeWidth="2" strokeOpacity="0.5" fill="none" />
-                </svg>
               </span>
             </h1>
-            <p className="text-sm text-[#22d3ee] font-semibold mb-2 tracking-widest uppercase">Front-End Developer</p>
-            <p className="max-w-[560px] mb-2 text-white/85 text-sm md:text-base font-medium leading-relaxed">
-              Results-driven Front-End Developer with 3+ years engineering high-performance React, Next.js, and TypeScript applications for AI platforms and enterprise systems.
+
+            <p className="text-xs uppercase font-mono tracking-widest text-[#b83d1c] font-semibold mb-4">
+              Front-End Developer
             </p>
-            <p className="max-w-[520px] mb-6 text-white/55 text-sm leading-relaxed">
-              I care about the details — clean code, smooth interactions, and interfaces that users actually enjoy. Featured Speaker at Google I/O Extended MENA.
+
+            <p className="text-base sm:text-lg text-stone-800 font-medium leading-relaxed mb-2.5">
+              I find the bugs that live in the library, not the component. Front-End Developer with 3+ years owning complex React systems — auth flows, real-time dashboards, multi-domain B2B platforms.
             </p>
-            <div className="flex flex-col sm:flex-row items-center gap-3">
-              <button onClick={() => scrollTo("contact")} aria-label="Let's Work Together" className="btn-cyan px-5 py-2 text-sm rounded-lg font-semibold">
+
+            <p className="text-sm text-stone-600 leading-relaxed mb-6">
+              I write the spec before I open the editor, document the why behind every non-obvious decision, and leave codebases cleaner than I found them. Featured Speaker at Google I/O Extended MENA.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3.5 mb-6">
+              <button
+                onClick={() => scrollTo("contact")}
+                className="btn-terracotta px-5 py-2.5 text-xs sm:text-sm flex items-center gap-2"
+                aria-label="Let's Work Together"
+              >
                 Let&apos;s Work Together
+                <FiArrowUpRight className="text-base" aria-hidden="true" />
               </button>
-              <button onClick={handleDownload} aria-label="Download Resume" className="flex items-center gap-2 px-5 py-2 text-sm rounded-lg font-semibold border border-white/[0.12] text-white/70 hover:border-[#22d3ee]/40 hover:text-white transition-all duration-200">
-                Resume <FiDownload />
-              </button>
+
+              <Link
+                href="/resume"
+                className="btn-editorial-subtle px-5 py-2.5 text-xs sm:text-sm flex items-center gap-2"
+                aria-label="View Resume"
+              >
+                Resume
+                <FiFileText className="text-base text-stone-500" aria-hidden="true" />
+              </Link>
             </div>
-            <div className="mt-4">
-              <Social
-                containerStyles="flex gap-4 justify-center xl:justify-start"
-                iconStyles="w-10 h-10 border border-white/[0.1] rounded-full flex justify-center items-center text-white/50 text-base hover:border-[#22d3ee]/50 hover:text-[#22d3ee] transition-all duration-300"
-              />
+
+            <div className="pt-4 border-t border-[#e7e2d9] flex items-center gap-4">
+              <Social />
             </div>
-          </motion.div>
-          <div className="flex-1 flex justify-center">
-            <PhotoOrbit />
+          </div>
+
+          <div className="flex-shrink-0 mt-2 mb-4 lg:my-0">
+            <Photo />
           </div>
         </div>
       </div>
+
+      <Stats />
     </section>
   );
 };

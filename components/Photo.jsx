@@ -1,41 +1,28 @@
-"use client";
-import { motion } from "framer-motion";
 import Image from "next/image";
+
 const Photo = () => {
   return (
-    <div className="w-full h-full relative flex justify-center items-center">
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{
-          opacity: 1,
-          transition: { delay: 0.5, duration: 0.4, ease: "easeIn" },
-        }}
-        className="relative"
-      >
-        {/* Circle with subtle glow */}
-        <div className="w-[220px] sm:w-[260px] xl:w-[380px] h-[220px] sm:h-[260px] xl:h-[380px] rounded-full border-[3px] border-[#22d3ee]/30 shadow-[0_0_30px_rgba(34,211,238,0.1)] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+    <div className="relative inline-block pt-2 sm:pt-3">
+      {/* Framed Portrait */}
+      <div className="relative p-2.5 sm:p-3 bg-white border border-[#e7e2d9] rounded shadow-[3px_3px_0px_#e7e2d9]">
+        {/* Translucent masking tape holding the photo to the background */}
+        <div
+          className="absolute -top-2.5 sm:-top-3 left-1/2 -translate-x-1/2 w-24 sm:w-28 h-5 sm:h-6 bg-[#d9532f]/35 backdrop-blur-[0.5px] border-t border-b border-[#d9532f]/45 shadow-[0_1px_2px_rgba(217,83,47,0.08)] z-20 rounded-[1px] rotate-[-1deg]"
+          aria-hidden="true"
+        />
 
-        {/* Image Container */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{
-            opacity: 1,
-            scale: 1,
-            transition: { delay: 1, duration: 0.5, ease: "easeOut" },
-          }}
-          className="w-[216px] sm:w-[256px] h-[216px] sm:h-[256px] xl:w-[372px] xl:h-[372px] mix-blend-lighten relative z-10"
-        >
+        <div className="relative w-[210px] h-[250px] sm:w-[260px] sm:h-[300px] lg:w-[290px] lg:h-[340px] overflow-hidden rounded bg-transparent">
           <Image
-            src="/assets/nermo.png"
+            src="/assets/nermo.jpg"
             priority
-            quality={80}
+            quality={95}
             fill
             alt="Nermeen Fares"
-            className="object-contain"
-            sizes="(max-width: 640px) 220px, (max-width: 768px) 260px, 372px"
+            className="object-cover object-top"
+            sizes="(max-width: 640px) 210px, (max-width: 1024px) 260px, 290px"
           />
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </div>
   );
 };
