@@ -16,12 +16,12 @@ const socials = [
   },
   {
     icon: <FaInstagram />,
-    path: "https://www.instagram.com/nermeen.webdev/",
+    path: "https://www.instagram.com/nermeen.builds/",
     label: "Instagram"
   },
   {
     icon: <FaTiktok />,
-    path: "https://www.tiktok.com/@nermeenwebdev5",
+    path: "https://www.tiktok.com/@nermeen.builds",
     label: "TikTok"
   },
   {
